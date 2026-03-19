@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Signet GTM Studio — Full-stack Web3 marketing. We link crypto brands with elite marketers to supercharge go-to-market efforts.">
+  <title>GTM Studio — Signet</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .studio-hero {
+      position: relative;
+      padding-top: calc(var(--nav-h) + 60px);
+      padding-bottom: 80px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .studio-hero-inner { position: relative; z-index: 2; }
+
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .who-inner { display: grid; gap: 40px; }
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .who-card {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.025);
+      transition: all 0.3s;
+    }
+    .who-card:hover { border-color: var(--lime-edge); transform: translateY(-2px); }
+    .who-card-icon { font-size: 22px; margin-bottom: 8px; }
+    .who-card h4 { font-family: var(--font-display); font-size: 14px; margin-bottom: 5px; }
+    .who-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    .pricing-custom {
+      border: 1px solid var(--lime-edge);
+      background: rgba(214,255,1,0.04);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+    }
+    .pricing-custom h3 { font-family: var(--font-display); font-size: 22px; margin-bottom: 10px; }
+    .pricing-custom p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 460px; }
+
+    @media (min-width: 900px) {
+      .who-inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+      .pricing-custom { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor" class="cursor"></div>
+<div id="cursorRing" class="cursor-follower"></div>
+
+<!-- ════════ NAV ════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/pfp_photo.png" alt="Signet logo" class="nav-logo-img">
+      <div><span class="nav-logo-text">Signet</span><span class="nav-logo-sub">Marketing Agency</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="studio.html" class="active">GTM Studio</a>
+      <a href="fellowship.html">Fellowship</a>
+      <a href="learns.html">Learns</a>
+    </div>
+    <div class="nav-actions">
+      <a href="fellowship.html" class="btn btn-ghost btn-sm">Become a Member</a>
+      <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-lime btn-sm">Book a Call ↗</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-overlay" id="overlay"></div>
+<aside class="nav-drawer" id="drawer">
+  <div class="drawer-head">
+    <a href="index.html" class="nav-logo">
+      <svg viewBox="0 0 100 100" width="28" height="28" fill="none">
+        <polygon points="50,4 37,28 50,20 63,28" fill="#D6FF01"/>
+        <polygon points="40,72 50,96 44,82 34,76" fill="#D6FF01"/>
+        <polygon points="60,72 50,96 56,82 66,76" fill="#D6FF01"/>
+        <polygon points="4,44 28,38 20,50 28,62" fill="#D6FF01"/>
+        <polygon points="96,44 72,38 80,50 72,62" fill="#D6FF01"/>
+      </svg>
+      <span class="nav-logo-text">Signet</span>
+    </a>
+    <button class="drawer-close" id="drawerClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="drawer-links">
+    <a href="index.html" class="drawer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+    <a href="studio.html" class="drawer-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>GTM Studio</a>
+    <a href="fellowship.html" class="drawer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Fellowship</a>
+    <a href="learns.html" class="drawer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>Learns</a>
+  </nav>
+  <div class="drawer-footer">
+    <a href="fellowship.html" class="btn btn-ghost btn-full">Become a Member</a>
+    <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-lime btn-full">Book a Call ↗</a>
+    <div class="drawer-socials">
+      <a href="https://twitter.com/signethq" target="_blank" class="social-chip">𝕏</a>
+      <a href="https://tiktok.com/@signethq" target="_blank" class="social-chip">♪</a>
+      <a href="https://linkedin.com/company/signethq" target="_blank" class="social-chip">in</a>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section class="studio-hero">
+  <div class="hero-glow"></div>
+  <div class="grid-bg"></div>
+  <div class="wrap studio-hero-inner">
+    <div class="t-label hero-tag" style="margin-bottom:20px">GTM Studio</div>
+    <h1 class="t-hero hero-h1" style="max-width:720px">
+      Marketing Needs More Than a <span class="lime">Template.</span>
+    </h1>
+    <p class="t-body hero-sub" style="margin-top:20px; max-width:560px">
+      SigNet was built to fix that gap. We link forward-thinking crypto brands with a rigorously vetted network of elite marketers to supercharge their go-to-market efforts.
+    </p>
+    <p style="font-size:14px; color:rgba(255,255,255,0.3); margin-top:16px; max-width:620px; line-height:1.7" class="hero-sub">
+      From launch to market dominance, our multifaceted team of product managers, growth marketers, advisers, creatives, brand strategists, and social media leads delivers measurable results for Web3 products.
+    </p>
+    <div class="hero-ctas" style="margin-top:32px">
+      <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-lime btn-lg">Let's Chat →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SERVICES
+════════════════════════════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="t-label">Our Services</div>
+      <h2 class="t-title">Built as a Decentralised Talent Pool</h2>
+      <p class="t-body">Signet connects projects with niche experts and seasoned operators. From token-era launches to infrastructure, DeFi growth and B2B infra content marketing & more. We know exactly what you need.</p>
+    </div>
+    <!-- 3-row infinite marquee — row 1 LTR, row 2 RTL, row 3 LTR slower -->
+    <div class="services-marquee-wrap reveal reveal-d1">
+
+      <!-- Row 1 → -->
+      <div class="marquee-row">
+        <div class="marquee-track" id="mRow1">
+          <div class="m-chip"><span class="chip-icon">📊</span> Product Management</div>
+          <div class="m-chip"><span class="chip-icon">🚀</span> Growth Hacking</div>
+          <div class="m-chip"><span class="chip-icon">🎬</span> Video Marketing</div>
+          <div class="m-chip"><span class="chip-icon">📝</span> Technical Content</div>
+          <div class="m-chip"><span class="chip-icon">🤝</span> KOL Marketing</div>
+          <div class="m-chip"><span class="chip-icon">📋</span> Project Management</div>
+          <div class="m-chip"><span class="chip-icon">🎨</span> Visuals & Design</div>
+        </div>
+      </div>
+
+      <!-- Row 2 ← -->
+      <div class="marquee-row">
+        <div class="marquee-track" id="mRow2">
+          <div class="m-chip"><span class="chip-icon">📖</span> Storytelling</div>
+          <div class="m-chip"><span class="chip-icon">🏷️</span> Brand Strategy</div>
+          <div class="m-chip"><span class="chip-icon">📱</span> Social Media Management</div>
+          <div class="m-chip"><span class="chip-icon">🔬</span> Research</div>
+          <div class="m-chip"><span class="chip-icon">📰</span> PR & Press</div>
+          <div class="m-chip"><span class="chip-icon">📈</span> Analytics</div>
+          <div class="m-chip"><span class="chip-icon">👥</span> Community Management</div>
+        </div>
+      </div>
+
+      <!-- Row 3 → slower -->
+      <div class="marquee-row">
+        <div class="marquee-track" id="mRow3">
+          <div class="m-chip"><span class="chip-icon">📄</span> Whitepaper</div>
+          <div class="m-chip"><span class="chip-icon">🛠️</span> Developer Relations</div>
+          <div class="m-chip"><span class="chip-icon">💻</span> Full-stack Development</div>
+          <div class="m-chip"><span class="chip-icon">🔗</span> Partnerships</div>
+          <div class="m-chip"><span class="chip-icon">🌐</span> Community Strategy</div>
+          <div class="m-chip"><span class="chip-icon">🎯</span> GTM Planning</div>
+          <div class="m-chip"><span class="chip-icon">🔑</span> Tokenomics</div>
+        </div>
+      </div>
+
+    </div>
+    <p style="font-size:12px; color:rgba(255,255,255,0.25); margin-top:20px" class="reveal reveal-d2">These services include unique marketing templates designed to scale engagement beyond initial hype and foster long-term adoption.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     WHO WE WORK WITH
+════════════════════════════════ -->
+<section class="section bg-dark1 border-top border-bottom">
+  <div class="wrap">
+    <div class="who-inner reveal">
+      <div>
+        <div class="t-label">Who We Work With</div>
+        <h2 class="t-title" style="margin-bottom:16px">Tailored Teams for Every Brief</h2>
+        <p class="t-body">We present a market-facing GTM Studio with a DAO at its core. For on-chain projects, layer solutions or crypto brands, we build bespoke squads around your brief — then pair them with a single point of contact to keep timelines, KPIs and handoffs clean.</p>
+        <p style="font-size:14px; color:rgba(255,255,255,0.3); margin-top:12px">Think tailored teams, aligned incentives, and delivery that actually lands.</p>
+      </div>
+      <div>
+        <div class="who-grid">
+          <div class="who-card"><div class="who-card-icon">⛓️</div><h4>On-chain Projects</h4><p>DeFi protocols, NFT platforms, layer solutions</p></div>
+          <div class="who-card"><div class="who-card-icon">🏗️</div><h4>Infrastructure</h4><p>B2B infra, developer tools, L1/L2</p></div>
+          <div class="who-card"><div class="who-card-icon">🚀</div><h4>Token Launches</h4><p>GTM strategy, community, listing support</p></div>
+          <div class="who-card"><div class="who-card-icon">🌐</div><h4>Crypto Brands</h4><p>Exchanges, wallets, ecosystem projects</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     CASE STUDIES — horizontal marquee
+════════════════════════════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="t-label">Case Studies</div>
+      <h2 class="t-title">Our Best Work</h2>
+    </div>
+  </div>
+  <div class="cases-marquee-outer reveal reveal-d1" style="padding-inline:20px">
+    <div class="cases-marquee-track" id="caseTrackStudio">
+      <div class="case-card-h">
+        <div class="case-img"><img src="images/Convogram.jpg" alt="Convogram" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">Growth · Community</div>
+          <h3>Convogram</h3>
+          <p>Accelerated user onboarding by 150% via targeted growth campaigns and social automation, resulting in 3x community growth within Q1.</p>
+          <div class="case-metric">↑ 3x Growth</div>
+        </div>
+      </div>
+      <div class="case-card-h">
+        <div class="case-img"><img src="images/Seriphics.jpg" alt="Seriphics" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">Branding · SEO</div>
+          <h3>Seriphics</h3>
+          <p>Refurbished branding and deployed SEO-optimised content, boosting organic traffic by 200% and securing top exchange listings.</p>
+          <div class="case-metric">↑ 200% Traffic</div>
+        </div>
+      </div>
+      <div class="case-card-h">
+        <div class="case-img"><img src="images/NextBerries.jpg" alt="NextBerries" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">TVL · Multi-Channel</div>
+          <h3>NextBerries</h3>
+          <p>Marketing advisory and creative development increased TVL by 80% through multi-channel marketing templates.</p>
+          <div class="case-metric">↑ 80% TVL</div>
+        </div>
+      </div>
+      <div class="case-card-h">
+        <div class="case-img"><img src="images/AstraLab.jpg" alt="AstraLab" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">Advisory · Growth</div>
+          <h3>AstraLab</h3>
+          <p>Marketing advisory and creative development drove sustained ecosystem growth and broad market visibility.</p>
+          <div class="case-metric">↑ 80% TVL</div>
+        </div>
+      </div>
+      <div class="case-card-h">
+        <div class="case-img"><img src="images/HUMB.jpg" alt="HUMB Exchange" loading="lazy"></div>
+        <div class="case-body">
+          <div class="case-tag">Exchange · Growth</div>
+          <h3>HUMB Exchange</h3>
+          <p>Full-funnel marketing strategy built community trust and accelerated exchange user acquisition.</p>
+          <div class="case-metric">↑ 3x Volume</div>
+        </div>
+      </div>
+      <div class="case-card-h">
+        <div class="case-img" style="display:flex;align-items:center;justify-content:center;background:var(--dark3)">
+          <span style="font-family:var(--font-display);font-size:28px;font-weight:800;color:rgba(200,245,0,0.15)">SP3ND</span>
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Commerce · Social</div>
+          <h3>SP3NDdotshop</h3>
+          <p>Social-first commerce strategy expanded brand reach and drove consistent community-led sales growth.</p>
+          <div class="case-metric">↑ 80% Reach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     PRICING
+════════════════════════════════ -->
+<section class="section border-top">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="t-label">Pricing</div>
+      <h2 class="t-title">Standard Packages</h2>
+      <p class="t-body">Reference points to understand typical cost ranges. Real pricing is tailored once we understand your product, timelines, and growth priorities.</p>
+    </div>
+    <div class="grid-1 grid-md-2 reveal reveal-d1">
+      <div class="pricing-card">
+        <div class="pricing-tag">➞ PR & PARTNERSHIP</div>
+        <div class="pricing-title">KOL Campaign</div>
+        <p class="pricing-desc">Our team sources high-impact KOLs and coordinates a tailored campaign designed to amplify your message, boost visibility, and ignite community engagement.</p>
+        <div class="pricing-price">$10K <small>starting at</small></div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tag">➞ CONTENT</div>
+        <div class="pricing-title">Content Marketing</div>
+        <p class="pricing-desc">We craft a tailored content framework designed for crypto-native audiences, producing consistent, high-quality material that builds authority and strengthens positioning.</p>
+        <div class="pricing-price">$12K <small>/ month starting at</small></div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tag">➞ DESIGN</div>
+        <div class="pricing-title">Brand Identity Design</div>
+        <p class="pricing-desc">We refine your identity across all channels, ensuring a consistent, professional look and feel that earns trust and attention.</p>
+        <div class="pricing-price">$12K <small>starting at</small></div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tag">➞ COMMUNITY</div>
+        <div class="pricing-title">Social Media Management</div>
+        <p class="pricing-desc">We design a platform-specific plan and run it for you. From community leads, content creation and performance loops to grow real engagement.</p>
+        <div class="pricing-price">$15K <small>starting at</small></div>
+      </div>
+    </div>
+    <!-- Custom package -->
+    <div class="pricing-custom reveal reveal-d2" style="margin-top:16px">
+      <div>
+        <div class="pricing-tag">➞ CUSTOMIZE</div>
+        <h3>Can't Find Your Exact Fit?</h3>
+        <p>No problem — every brief is unique. Tell us about yours and we'll build a tailored proposal ASAP. Book a slot and we'll be on it.</p>
+      </div>
+      <div style="flex-shrink:0; margin-top:20px">
+        <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-lime btn-lg">Book a Slot →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK A CALL -->
+<section class="book-section">
+  <div class="wrap">
+    <p class="eyebrow">Get Started</p>
+    <h2>Ready to Work With Us?</h2>
+    <p class="sub">Let's talk. Book a 15-minute intro call.</p>
+    <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-dark btn-lg">Secure a Time →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:10px">
+        <img src="images/pfp_photo.png" alt="Signet logo" class="nav-logo-img" style="width:32px;height:32px">
+        <div><span class="nav-logo-text">Signet</span><span class="nav-logo-sub">Marketing Agency</span></div>
+      </a>
+      <p>A global marketing network handpicking top-tier talent to scale tech brands with precision.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="studio.html">GTM Studio</a><a href="fellowship.html">Fellowship</a><a href="learns.html">Learns</a></div>
+      <div class="footer-col"><h4>Services</h4><span>GTM Strategy</span><span>KOL Marketing</span><span>Brand Identity</span><span>Community</span></div>
+      <div class="footer-col"><h4>Connect</h4><a href="https://calendly.com/signethq" target="_blank">Book a Call</a><a href="fellowship.html">Join Fellowship</a><a href="https://twitter.com/signethq" target="_blank">X (Twitter)</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Signet Marketing Agency. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="https://twitter.com/signethq" target="_blank" class="social-chip">𝕏</a>
+        <a href="https://tiktok.com/@signethq" target="_blank" class="social-chip">♪</a>
+        <a href="https://linkedin.com/company/signethq" target="_blank" class="social-chip">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

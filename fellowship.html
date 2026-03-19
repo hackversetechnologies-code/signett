@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Signet Fellowship — Join the waitlist for the next generation of web3 marketing education and community.">
+  <title>Fellowship — Signet</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .fellowship-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: calc(var(--nav-h) + 48px);
+      padding-bottom: 72px;
+      padding-inline: 20px;
+      overflow: hidden;
+    }
+    .f-inner { position: relative; z-index: 2; width: 100%; max-width: 560px; }
+    .center-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,245,0,0.07) 0%, rgba(0,180,60,0.04) 40%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .fellowship-features-inner { display: grid; gap: 40px; }
+
+    @media (min-width: 900px) {
+      .fellowship-features-inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor" class="cursor"></div>
+<div id="cursorRing" class="cursor-follower"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/pfp_photo.png" alt="Signet logo" class="nav-logo-img">
+      <div><span class="nav-logo-text">Signet</span><span class="nav-logo-sub">Marketing Agency</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="studio.html">GTM Studio</a>
+      <a href="fellowship.html" class="active">Fellowship</a>
+      <a href="learns.html">Learns</a>
+    </div>
+    <div class="nav-actions">
+      <a href="fellowship.html" class="btn btn-ghost btn-sm">Become a Member</a>
+      <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-lime btn-sm">Book a Call ↗</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-overlay" id="overlay"></div>
+<aside class="nav-drawer" id="drawer">
+  <div class="drawer-head">
+    <a href="index.html" class="nav-logo">
+      <img src="images/pfp_photo.png" alt="Signet logo" class="nav-logo-img" style="width:30px;height:30px">
+      <span class="nav-logo-text">Signet</span>
+    </a>
+    <button class="drawer-close" id="drawerClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="drawer-links">
+    <a href="index.html" class="drawer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+    <a href="studio.html" class="drawer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>GTM Studio</a>
+    <a href="fellowship.html" class="drawer-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Fellowship</a>
+    <a href="learns.html" class="drawer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>Learns</a>
+  </nav>
+  <div class="drawer-footer">
+    <a href="fellowship.html" class="btn btn-ghost btn-full">Become a Member</a>
+    <a href="https://calendly.com/signethq" target="_blank" class="btn btn-lime btn-full">Book a Call ↗</a>
+    <div class="drawer-socials">
+      <a href="https://twitter.com/signethq" target="_blank" class="social-chip">𝕏</a>
+      <a href="https://tiktok.com/@signethq" target="_blank" class="social-chip">♪</a>
+      <a href="https://linkedin.com/company/signethq" target="_blank" class="social-chip">in</a>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section class="fellowship-hero">
+  <div class="hero-glow"></div>
+  <div class="grid-bg"></div>
+  <div class="center-glow"></div>
+
+  <div class="f-inner">
+    <!-- Coming soon badge -->
+    <div class="coming-badge hero-tag">
+      <span class="pulse-dot"></span>
+      Coming Soon
+    </div>
+
+    <h1 class="t-hero hero-h1" style="margin-bottom:20px">
+      The Crib<br><span class="lime">Fellowship</span>
+    </h1>
+
+    <p class="t-body hero-sub" style="max-width:460px; margin-inline:auto; margin-bottom:12px">
+      The next generation of web3 builders will be inspired and educated by the Crib Fellowship. Join the waitlist for this invaluable program that focuses on developing your skills and advancing your career.
+    </p>
+    <p style="font-size:13px; color:rgba(255,255,255,0.28); margin-bottom:36px; max-width:400px; margin-inline:auto; line-height:1.7" class="hero-sub">
+      Our blog and newsletter offer the latest trends, insights, and analysis to help overcome web3 difficulties. Currently available for members — public access coming soon in Q3 2026.
+    </p>
+
+    <!-- WAITLIST FORM -->
+    <div class="waitlist-form hero-ctas">
+      <h3>Join the Waitlist</h3>
+
+      <form id="waitlistForm">
+        <div class="form-group">
+          <label for="wlName">Your Name</label>
+          <input type="text" id="wlName" placeholder="Enter your name" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="wlEmail">Email Address</label>
+          <input type="email" id="wlEmail" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <button type="submit" class="form-submit">
+          <div class="spinner" id="btnSpinner"></div>
+          <span id="btnText">Join the Waitlist →</span>
+        </button>
+      </form>
+      <p style="font-size:11px; color:rgba(255,255,255,0.2); text-align:center; margin-top:12px">No spam. Unsubscribe any time.</p>
+
+      <div class="success-state" id="waitlistSuccess">
+        <div class="emoji">🎉</div>
+        <h4>You're on the list!</h4>
+        <p>We'll be in touch as we get closer to launch. Get ready to build the future of web3.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     WHAT IS FELLOWSHIP
+════════════════════════════════ -->
+<section class="section border-top">
+  <div class="wrap">
+    <div class="fellowship-features-inner">
+      <div class="reveal">
+        <div class="t-label">About the Program</div>
+        <h2 class="t-title" style="margin-bottom:16px">Grow with Signet</h2>
+        <p class="t-body">The Crib Fellowship is a carefully curated program designed to onboard and upskill the next generation of tech builders and creatives. You'll gain hands-on experience, mentorship, and access to our exclusive network.</p>
+        <p style="font-size:14px; color:rgba(255,255,255,0.3); margin-top:12px; line-height:1.7">Currently available for members — but public access is coming soon in Q3 2026. Join the waitlist now to be first in line.</p>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="feature-row">
+          <div class="feature-icon">🎓</div>
+          <div>
+            <h4>Expert Mentorship</h4>
+            <p>Learn directly from seasoned web3 marketers and growth hackers who have scaled real projects.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">🌐</div>
+          <div>
+            <h4>Network Access</h4>
+            <p>Get access to the Crib Network — 100+ vetted marketers, creatives, and strategists across 6 continents.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">📚</div>
+          <div>
+            <h4>Exclusive Resources</h4>
+            <p>Access our private blog, newsletter, and podcast before anyone else — before public launch.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">💼</div>
+          <div>
+            <h4>Career Development</h4>
+            <p>Real opportunities to work with top crypto brands and build a portfolio that matters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK A CALL -->
+<section class="book-section">
+  <div class="wrap">
+    <p class="eyebrow">Get Started</p>
+    <h2>Ready to Work With Us?</h2>
+    <p class="sub">Let's talk. Book a 15-minute intro call.</p>
+    <a href="https://calendly.com/signethq" target="_blank" rel="noopener" class="btn btn-dark btn-lg">Secure a Time →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:10px">
+        <img src="images/pfp_photo.png" alt="Signet logo" class="nav-logo-img" style="width:32px;height:32px">
+        <div><span class="nav-logo-text">Signet</span><span class="nav-logo-sub">Marketing Agency</span></div>
+      </a>
+      <p>A global marketing network handpicking top-tier talent to scale tech brands with precision.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="studio.html">GTM Studio</a><a href="fellowship.html">Fellowship</a><a href="learns.html">Learns</a></div>
+      <div class="footer-col"><h4>Services</h4><span>GTM Strategy</span><span>KOL Marketing</span><span>Brand Identity</span><span>Community</span></div>
+      <div class="footer-col"><h4>Connect</h4><a href="https://calendly.com/signethq" target="_blank">Book a Call</a><a href="fellowship.html">Join Fellowship</a><a href="https://twitter.com/signethq" target="_blank">X (Twitter)</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Signet Marketing Agency. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="https://twitter.com/signethq" target="_blank" class="social-chip">𝕏</a>
+        <a href="https://tiktok.com/@signethq" target="_blank" class="social-chip">♪</a>
+        <a href="https://linkedin.com/company/signethq" target="_blank" class="social-chip">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
