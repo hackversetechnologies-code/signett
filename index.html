@@ -22,6 +22,8 @@
     .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--lime); margin-bottom: 24px; }
     .hero-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--lime); flex-shrink: 0; }
     .hero-h1, .hero-sub { text-align: center; }
+    .hero-h1 { max-width: 100%; }
+    .hero-sub { max-width: 100%; }
     .hero-ctas { justify-content: center; }
     
     /* Scroll Indicator */
@@ -94,7 +96,8 @@
       .hero-stats { grid-template-columns: repeat(4, 1fr); }
     }
     @media (min-width: 900px) {
-      .hero-inner { max-width: 780px; margin-inline: auto; }
+      .hero-inner { max-width: 1000px; margin-inline: auto; }
+      .hero-h1, .hero-sub { text-align: center; max-width: 100%; }
       .hero .hero-deco {
         display: block;
         position: absolute;
@@ -209,7 +212,7 @@
       Community.<br>
       <span class="lime">Development.</span>
     </h1>
-    <p class="t-body hero-sub" style="margin-top:20px; max-width:480px">
+    <p class="t-body hero-sub" style="margin-top:20px; text-align:center; padding:0 20px;">
       From NYC to Texas, Australia, Lagos & beyond. SigNet matches world-class marketers with crypto brands to drive strategic, measurable and data-led growth.
     </p>
     <div class="hero-ctas" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:32px">
